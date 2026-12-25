@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Caveman</title>
 <style>
-* { box-sizing: border-box; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+* { box-sizing: border-box; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 body { margin: 0; height: 100dvh; display: flex; flex-direction: column; background: #0a0913; color: #fff6d9; font: 700 13px system-ui, sans-serif; overflow: hidden; touch-action: none; }
 #stage { flex: 1; min-height: 0; display: grid; place-items: center; position: relative; }
 canvas { image-rendering: pixelated; outline: none; display: block; }
@@ -79,6 +79,9 @@ hold(pad, e => {
 }, () => steer(0, 0));
 addEventListener("blur", () => { for (const c of [...down]) press(c, false); });
 addEventListener("contextmenu", e => e.preventDefault());
+// iPhoneは連打や2本指で画面を拡大してしまうので止める(はじめるボタンだけは、タップを通す)
+for (const t of ["touchstart", "touchmove", "touchend", "gesturestart", "dblclick"])
+	document.addEventListener(t, e => { if (e.target !== start) e.preventDefault(); }, { passive: false });
 
 // 押してから読み込む。ブラウザは、一度押されるまで音を出せない
 start.onclick = () => {
