@@ -83,6 +83,13 @@ addEventListener("contextmenu", e => e.preventDefault());
 for (const t of ["touchstart", "touchmove", "touchend", "gesturestart", "dblclick"])
 	document.addEventListener(t, e => { if (e.target !== start) e.preventDefault(); }, { passive: false });
 
+// iPhoneの音: 指を離した瞬間にしか鳴らし始められないので、止まっていたらそこで再開する。電話などで止まったあとも同じ
+let sound = null;
+if (window.AudioContext) window.AudioContext = class extends AudioContext { constructor(...a) { super(...a); sound = this; } };
+for (const t of ["touchend", "pointerup", "click", "keydown"])
+	addEventListener(t, () => { if (sound && sound.state !== "running") sound.resume().catch(() => {}); }, true);
+if (navigator.audioSession) navigator.audioSession.type = "playback";  // 消音モードでも鳴らす
+
 // 押してから読み込む。ブラウザは、一度押されるまで音を出せない
 start.onclick = () => {
 	start.disabled = true;
