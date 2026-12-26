@@ -94,7 +94,7 @@ if (navigator.audioSession) navigator.audioSession.type = "playback";  // 消音
 start.onclick = () => {
 	start.disabled = true;
 	start.textContent = "読み込み中…";
-	new Engine({"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":4847404,"index.wasm":32196286},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}).startGame({ canvas, onProgress: (n, all) => { if (all) start.textContent = `読み込み中… ${Math.floor(n / all * 100)}%`; } })
+	new Engine({"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":4874888,"index.wasm":32196286},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}).startGame({ canvas, onProgress: (n, all) => { if (all) start.textContent = `読み込み中… ${Math.floor(n / all * 100)}%`; } })
 		.then(() => { start.remove(); canvas.focus(); }, err => { start.textContent = "起動できませんでした: " + (err.message || err); });
 };
 </script>
